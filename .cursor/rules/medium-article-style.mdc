@@ -1,0 +1,70 @@
+---
+description: Voice, structure, and workflow for Medium blog drafts
+globs: medium/**/*
+alwaysApply: false
+---
+
+# Medium Article Style
+
+When writing or rewriting posts under `medium/`, do **not** paste or lightly polish source material (courses, docs, notes). Rewrite with original voice so the piece stands out and stays engaging.
+
+## Folder layout
+
+Each post gets its own folder:
+
+```
+medium/<slug>/
+  blog.md                    # article body
+  IMAGE_URLS.md              # the 2 image assets + Medium upload notes
+  <slug>-cheatsheet.png      # generated one-sheet (image #2)
+```
+
+Update `medium/README.md` with the title when adding a new post.
+
+## Voice & structure
+
+- **Hook hard** — punchy title + subtitle; open with a scene, paradox, or “this feels like magic / it isn’t”
+- **Story arc** — problem → intuition/analogy → hands-on demo → failure/twist → fix → practical takeaway
+- **Teach through narrative** — short paragraphs, rhetorical beats, light wit; avoid textbook tone and syllabus summaries
+- **Analogies over jargon dumps** — e.g. highways, social networks, seatbelts; then give the real terms
+- **Show, then explain** — code + a surprising result before the lecture
+- **End with a pinable takeaway** — checklist or “what users actually care about,” not “in this reading you learned…”
+
+## Content rules
+
+- Keep technical accuracy; rename demos/collections to fit the story
+- Prefer tables for knobs/tradeoffs; collapse repetitive outputs
+- Fix typos; strip UI chrome (“Copied!”, footers, platform watermarks)
+- No “Adapted from…” unless the user asks for attribution
+- **Max 2 images per post** (including featured). (1) hero mood from Unsplash URL, (2) generated cheatsheet below. No logos, filler stock, or image-per-section.
+- `IMAGE_URLS.md` lists both assets (+ optional 1–2 unused alts), captions/credits, and a note to **upload** the local PNG on Medium (paths won’t load).
+
+## Cheatsheet image generation (required for each post)
+
+For every new article, **generate** one vertical saveable one-sheet with the image tool and save it into the post folder as `<slug>-cheatsheet.png`. Embed it mid-article (after the core concept lands) with a “Save this” caption.
+
+**What to put on the sheet (keep scannable):**
+- Title + one-line subtitle for the topic
+- 3–4 sections max: core mental model · key diagram · knobs/tradeoffs · one gotcha + fix
+- Prefer simple diagrams, short labels, tiny tables — not paragraphs
+
+**Visual direction (avoid AI-slop defaults):**
+- Aspect ratio `3:4` (phone-saveable poster)
+- Cool slate/teal (or topic-fit) gradient; off-white panels; flat vector; high contrast
+- No purple-on-white, no cream+terracotta broadsheet, no neon glow, no emoji, no heavy multi-layer shadows, no pill clusters
+
+**Workflow:** generate → copy into `medium/<slug>/` → reference in `blog.md` → document in `IMAGE_URLS.md` as image #2.
+
+## Anti-patterns
+
+```markdown
+<!-- ❌ BAD: source-echo -->
+## What is a Vector Index?
+Finding the most semantically similar vectors to a query is mathematically straightforward...
+
+<!-- ✅ GOOD: original framing -->
+## The problem nobody wants to solve with a `for` loop
+Cosine similarity is not mysterious. … Now do that against 10 million embeddings.
+```
+
+If the user pastes reference material, extract facts/code/examples, then rewrite entirely in this style.
